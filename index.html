@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>희곡읽기모임 기록</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">PLAY READING LOG</p>
+      <h1>희곡읽기모임 기록</h1>
+      <p class="sub">함께 읽은 작품과 나눈 이야기를 모아 두는 곳</p>
+    </div>
+    <div class="hero-actions">
+      <span id="modeBadge" class="badge">이 기기에 저장</span>
+      <button id="authBtn" class="ghost" hidden>로그인</button>
+      <button id="newBtn" class="primary">+ 새 기록</button>
+    </div>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="검색과 정렬">
+      <input id="search" type="search" placeholder="작품·작가·이야기·태그 검색" />
+      <select id="yearFilter" aria-label="연도 필터"><option value="">모든 연도</option></select>
+      <select id="sort" aria-label="정렬">
+        <option value="desc">최신순</option>
+        <option value="asc">오래된순</option>
+      </select>
+      <button id="exportBtn" class="ghost">내보내기</button>
+      <label class="ghost file-label">가져오기<input id="importFile" type="file" accept="application/json" hidden /></label>
+    </section>
+    <p id="status" class="status" role="status"></p>
+    <section id="featured"></section>
+    <section id="list"></section>
+    <p id="empty" class="empty" hidden>아직 기록이 없어요. 첫 모임 기록을 남겨 보세요.</p>
+  </main>
+  <dialog id="editor">
+    <form id="form" method="dialog">
+      <h2 id="formTitle">새 기록</h2>
+      <input type="hidden" id="f-id" />
+      <div class="grid">
+        <label>모임 날짜 *<input id="f-meetingDate" type="date" required /></label>
+        <label>작품 제목 *<input id="f-title" required maxlength="200" /></label>
+        <label>작가<input id="f-author" maxlength="200" /></label>
+        <label>장소<input id="f-place" maxlength="200" /></label>
+        <label class="wide">함께한 사람<input id="f-participants" placeholder="쉼표로 구분" /></label>
+        <label>읽은 범위<input id="f-readingRange" placeholder="예: 전체 23장" /></label>
+        <label>태그<input id="f-tags" placeholder="쉼표로 구분" /></label>
+        <label class="wide">나눈 이야기<textarea id="f-discussion" rows="6"></textarea></label>
+        <label class="wide">기억에 남는 대사<textarea id="f-memorableLines" rows="5"></textarea></label>
+        <label class="wide">다음 모임<input id="f-nextPlan" /></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancelBtn" class="ghost">취소</button>
+        <button type="submit" class="primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="authDialog">
+    <form id="authForm" method="dialog">
+      <h2>이메일로 로그인</h2>
+      <p>로그인 링크를 이메일로 보내 드려요. 기록을 쓰고 고치는 일은 로그인한 사람만 할 수 있습니다.</p>
+      <label>이메일<input id="authEmail" type="email" required /></label>
+      <div class="form-actions">
+        <button type="button" id="authCancel" class="ghost">취소</button>
+        <button type="submit" class="primary">링크 보내기</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
