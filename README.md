@@ -19,8 +19,10 @@
 1. [supabase.com](https://supabase.com)에서 프로젝트를 만듭니다.
 2. 대시보드의 **SQL Editor**에 `supabase/schema.sql` 내용을 붙여넣고 실행합니다.
    (읽기는 누구나, 쓰기·수정·삭제는 로그인한 사람만 가능해집니다.)
-3. **Project Settings > API**에서 Project URL과 anon public key를 복사해
+3. **Project Settings > Data API**에서 Project URL을, **Project Settings > API Keys**에서
+   Publishable key(또는 예전 anon public key)를 복사해
    `config.js`의 `supabaseUrl`, `supabaseAnonKey`에 채웁니다.
+   Secret key와 service_role key는 앱에 넣지 않습니다.
 4. **Authentication > URL Configuration**에 배포한 사이트 주소를
    Site URL과 Redirect URLs로 등록합니다. (이메일 로그인 링크가 돌아올 주소입니다.)
 
